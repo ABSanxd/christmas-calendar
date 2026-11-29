@@ -104,7 +104,7 @@
 
 /* --- Pie --- */
 .app-footer {
-  padding-block: var(--space-6);
+  padding-block: var(--space-7);
   border-top: 1px solid var(--border-soft);
   text-align: center;
   color: var(--color-text-muted);
@@ -114,6 +114,73 @@
 
 .app-footer p + p {
   margin-top: var(--space-2);
+}
+
+/* El logo de la comunidad, como sello junto a la firma del pie. */
+.app-footer__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+/* El sello lleva una luz blanca detrás para que se lea sobre el fondo
+   oscuro del pie. */
+.app-footer__seal {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.app-footer__seal::before {
+  content: '';
+  position: absolute;
+  inset: -35% -12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 246, 221, 0.22) 40%,
+    rgba(255, 246, 221, 0) 76%
+  );
+  filter: blur(13px);
+  pointer-events: none;
+}
+
+.app-footer__logo {
+  position: relative;
+  width: clamp(4.6rem, 7.5vw, 7rem);
+  height: auto;
+  filter: drop-shadow(0 0 10px rgba(255, 246, 221, 0.4));
+}
+
+/* Enlace a la página de Facebook de la comunidad. */
+.app-footer__social {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-soft);
+  background: rgba(23, 38, 74, 0.75);
+  color: var(--color-gold-light);
+  transition:
+    transform var(--duration-fast) var(--ease-soft),
+    background var(--duration-fast) var(--ease-soft),
+    border-color var(--duration-fast) var(--ease-soft);
+}
+
+.app-footer__social:hover,
+.app-footer__social:focus-visible {
+  transform: translateY(-2px);
+  background: rgba(51, 68, 122, 0.95);
+  border-color: var(--border-gold);
+}
+
+.app-footer__social svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  display: block;
 }
 
 .app-footer__message {

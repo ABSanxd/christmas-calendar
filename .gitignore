@@ -27,6 +27,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# Copia de seguridad del logo original (la genera optimize-logo.py)
+scripts/loguito-original.png
+
 # Sistema
 ehthumbs.db
 Desktop.ini

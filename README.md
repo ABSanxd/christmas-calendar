@@ -32,9 +32,8 @@ que se abre puerta a puerta, para vivir la espera de la Navidad.
 4. [Tecnologías utilizadas](#4-tecnologías-utilizadas)
 5. [Cómo ejecutarlo](#5-cómo-ejecutarlo)
 6. [Estructura de carpetas](#6-estructura-de-carpetas)
-7. [Cómo está hecho](#7-cómo-está-hecho)
-8. [Cómo personalizar el contenido](#8-cómo-personalizar-el-contenido)
-9. [Comprobaciones](#9-comprobaciones)
+7. [Cómo personalizar el contenido](#7-cómo-personalizar-el-contenido)
+8. [Comprobaciones](#8-comprobaciones)
 
 ---
 
@@ -58,6 +57,9 @@ actividad musical y un propósito espiritual.
 
 La estética es cálida, ilustrada, nocturna y artesanal: azul noche, oro de
 estrella, arena y marfil, con morados y el rosa de Gaudete como acentos.
+
+En el pie de la página, junto a la firma, está el **logo de la comunidad** con
+una luz suave detrás y un enlace a su **página de Facebook**.
 
 ## 2. Objetivo
 
@@ -86,6 +88,13 @@ estrella, arena y marfil, con morados y el rosa de Gaudete como acentos.
 - Las preguntas de una sola respuesta se pueden **deseleccionar** pulsando
   otra vez la opción marcada, para poder rectificar antes de completar el día.
   Un día ya completado se puede volver a abrir y **actualizar**.
+- Las casillas se abren **una por día**, según la fecha real (zona
+  `America/Lima`): el 1 de diciembre se abre la primera y el 24 la última.
+- Una franja fina bajo la cabecera muestra el progreso: casillas descubiertas,
+  actividades realizadas y porcentaje.
+- El progreso se guarda en el navegador (`localStorage`): no hay cuentas ni
+  servidor, así que **no se sincroniza entre dispositivos**. Si se borran los
+  datos del sitio, el progreso se reinicia.
 
 ### Corona de Adviento
 
@@ -109,6 +118,18 @@ estrella, arena y marfil, con morados y el rosa de Gaudete como acentos.
   propio segundo.
 - Si el visitante ya hizo la ceremonia, la corona se queda en su esquina con
   las velas correctas y no se repite.
+- La reflexión de cada domingo trae el **Evangelio del día**, una lectura breve
+  y el significado de la vela que se enciende:
+
+  | Domingo | Evangelio | Vela |
+  | --- | --- | --- |
+  | 1.º (29 nov) | Mc 13,33-37 | La vela del arrepentimiento |
+  | 2.º (6 dic) | Mc 1,1-8 | La vela de la promesa de Navidad |
+  | 3.º (13 dic) | Jn 1,6-8.19-28 | La vela del amor (rosa, Gaudete) |
+  | 4.º (20 dic) | Lc 1,26-38 | La vela de la alegría: el gran día se acerca |
+
+- Respeta automáticamente la preferencia de **movimiento reducido** del sistema:
+  cuando está activada, la ceremonia se muestra ya en su estado final.
 
 ### Nochebuena
 
@@ -134,25 +155,12 @@ estrella, arena y marfil, con morados y el rosa de Gaudete como acentos.
 | `music` | Villancico: los días 7 y 19 lo reproducen desde YouTube (Athenas). La actividad admite además melodía sintetizada y acróstico. |
 | `purpose` | Compromisos espirituales marcables. |
 
-### Comodidades
-
-- El **logo de la comunidad** a la izquierda del saludo, con una luz suave
-  detrás para que el dibujo respire sobre el cielo de la noche.
-- Indicador de progreso: una franja fina justo debajo de la cabecera con la
-  barrita, el recuento de casillas descubiertas y actividades realizadas, y el
-  porcentaje.
-- Sonido con un solo botón en la cabecera (con un tooltip que dice si lo que
-  va a pasar es apagar o activar la música), y un mensaje de Adviento en el pie
-  sobre el progreso guardado.
+- El sonido se controla con un solo botón en la cabecera, con un tooltip que
+  dice si lo que va a pasar es apagar o activar la música.
 - **Música de fondo** con dos villancicos en bucle y muy bajito, que **arranca
   sola en cuanto entra el visitante** y se apaga sola en los días musicales
   (7 y 19) para no competir con la canción; al salir de ellos, vuelve a sonar.
-- Reinicio del progreso con doble confirmación.
-- Funciona sin conexión (service worker) y se puede instalar como PWA.
-- Los efectos de sonido se sintetizan con la Web Audio API (sin archivos
-  externos); los únicos contenidos que vienen de un tercero son la música de
-  fondo y el villancico del día 7, ambos de YouTube.
-- Respeta automáticamente la preferencia de **movimiento reducido** del sistema.
+- Los demás efectos se sintetizan en el navegador con la Web Audio API.
 
 ## 4. Tecnologías utilizadas
 
@@ -162,7 +170,8 @@ estrella, arena y marfil, con morados y el rosa de Gaudete como acentos.
 - **SVG** para toda la ilustración (sin imágenes de mapa de bits en la escena).
 - **localStorage** para el progreso individual.
 - **Web Audio API** para los efectos de sonido.
-- **Service Worker + Web App Manifest** para el funcionamiento sin conexión.
+- **Service Worker + Web App Manifest** para el funcionamiento sin conexión y
+  la instalación como PWA.
 
 No se usa React, ni backend, ni Firebase, ni bases de datos, ni autenticación,
 ni servicios que requieran registro de usuarios.
@@ -229,22 +238,11 @@ localStorage.removeItem('calendario-navideno-state');
 location.reload();
 ```
 
-### Compilar para producción
-
-```bash
-npm run build     # compila en dist/
-npm run preview   # sirve dist/ en http://localhost:4173/
-```
-
-El comando `build` ejecuta antes `npm run check`, que valida que todas las
-claves de `CONFIG` y `SCENE_COLORS` usadas en el código existen (evita colores
-o fechas que se queden sin definir).
-
-Existe además `npm run build:demo`: compila la **vista de prueba**, que es la
-misma aplicación pero con la simulación de fecha activada, para poder abrir
-cualquier día con `?fecha=AAAA-MM-DD` antes de que llegue el Adviento. El
-calendario publicado se compila siempre con `npm run build`, que **elimina**
-ese bloque de la compilación.
+Para compilar: `npm run build` (sale en `dist/`). Existe además
+`npm run build:demo`, que compila la **vista de prueba**: la misma aplicación
+pero con la simulación de fecha activada, para poder abrir cualquier día con
+`?fecha=AAAA-MM-DD` antes de que llegue el Adviento. El calendario publicado se
+compila siempre con `npm run build`, que **elimina** ese bloque.
 
 ## 6. Estructura de carpetas
 
@@ -255,12 +253,13 @@ calendario-navideño/
 ├── public/
 │   ├── assets/
 │   │   └── images/
-│   │       ├── loguito-magnificat.png  Logo de la comunidad (a la izquierda del saludo)
+│   │       ├── loguito-magnificat.png  Logo de la comunidad (sello en el pie)
 │   │       └── nacimiento.jpg         Foto opcional del día 24
 │   ├── favicon.svg
 │   ├── manifest.webmanifest      Datos de la PWA
 │   └── sw.js                     Service worker (caché sin conexión)
-├── scripts/                      Comprobaciones y capturas (ver sección 9)
+├── scripts/                      Comprobaciones y capturas (ver sección 8)
+│   └── optimize-logo.py          Recorta y optimiza el logo de la comunidad
 ├── src/
 │   ├── components/               Elementos visuales reutilizables
 │   │   ├── activities/           Una pieza por tipo de actividad
@@ -283,17 +282,6 @@ calendario-navideño/
 ├── README.md
 └── LICENSE
 ```
-
-### Adaptaciones respecto a la estructura propuesta
-
-- `components/common/` contiene solo `Icon.js`: los botones se resuelven con
-  HTML semántico y clases CSS compartidas, y no se crean componentes que solo
-  reexportan código.
-- `modules/advent/adventDates.js` no duplica `data/adventDates.js`: el módulo
-  combina los datos con el estado de la visita y devuelve el «plan del día».
-- Las ilustraciones viven como **componentes SVG en código** (para poder
-  animarlas con GSAP) y se recolocan personaje a personaje. No hay copias
-  estáticas en `public/` que se puedan quedar desactualizadas.
 
 ### `src/data/` — el contenido editable
 
@@ -362,198 +350,7 @@ calendario-navideño/
 | `interface/ChristmasEveScene.js` | Escena especial del 24 de diciembre. |
 | `common/Icon.js` | Catálogo de iconos SVG. |
 
-## 7. Cómo está hecho
-
-### El desbloqueo por fechas
-
-La fecha de referencia **no es la del dispositivo**: se calcula siempre en la
-zona `America/Lima`, de modo que todos los miembros de la comunidad ven el
-mismo calendario a la misma hora.
-
-`src/services/dateService.js` obtiene la fecha con:
-
-```js
-new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima', ... })
-```
-
-y la devuelve como clave `YYYY-MM-DD`. Como ese formato mantiene el orden
-alfabético, las comparaciones son directas.
-
-| Fecha de hoy | Casillas disponibles |
-| --- | --- |
-| Antes del 1 de diciembre | Ninguna. |
-| 1 de diciembre | 1 |
-| 2 de diciembre | 1 y 2 |
-| … | … |
-| 10 de diciembre | 1 a 10 |
-| 24 de diciembre | 1 a 24 |
-
-- Una casilla **nunca** se abre si su fecha es futura.
-- Una casilla ya pasada que no se ha abierto **puede** descubrirse después.
-- Al reabrir una casilla descubierta se conserva su contenido, pero **no** se
-  vuelve a registrar ni a repetir la animación inicial.
-- El bloqueo se valida **también en JavaScript** (`activityController.js`), no
-  solo con CSS: la comprobación es `dateKey >= getDateKeyFromDay(day)`.
-
-Los tres estados visuales de una casilla:
-
-| Estado | Aspecto | Interacción |
-| --- | --- | --- |
-| Disponible | Marco dorado, número brillante | Se abre y suena la campanilla. |
-| Descubierta | Relleno violeta y marca `✧` | Se puede volver a consultar. |
-| Completada | Relleno rosa y marca `✓` | Se puede volver a consultar. |
-| Bloqueada | Apagada, rayada, sin marca | No deja abrir; muestra «Todavía no es tiempo de descubrir esta sorpresa». |
-
-### El almacenamiento local
-
-Todo se guarda en **una sola clave** de `localStorage`:
-
-```text
-calendario-navideno-state
-```
-
-Estructura versionada:
-
-```json
-{
-  "version": 1,
-  "createdAt": "2026-11-29T03:00:00.000Z",
-  "updatedAt": "2026-12-13T18:30:00.000Z",
-  "openedDays": {
-    "3": {
-      "openedAt": "2026-12-03T10:12:00.000Z",
-      "completedAt": "2026-12-03T10:15:00.000Z",
-      "interactions": { "checkedSteps": [0, 1] }
-    }
-  },
-  "activities": {},
-  "seenSundayAnimations": {
-    "2026-12-13": "2026-12-13T18:31:00.000Z"
-  },
-  "preferences": {
-    "sound": true,
-    "lastVisit": "2026-12-13T18:30:00.000Z"
-  }
-}
-```
-
-- Al entrar por primera vez se **crea automáticamente** el estado.
-- Al volver, el progreso se **recupera** de forma transparente.
-- Los datos leídos se **sanean**: se descartan días fuera de rango, registros
-  corruptos o preferencias con tipos inesperados.
-- `storageService.js` captura los errores de lectura y escritura (cuota
-  agotada, modo privado) para que la aplicación siga funcionando.
-
-Dos cosas que conviene saber:
-
-- **El progreso no se sincroniza entre dispositivos ni entre navegadores.** Es
-  una cuenta por navegador y por dispositivo, no una cuenta personal.
-- **Si borras los datos del navegador** (historial, cookies y datos de sitios),
-  el progreso se reinicia. No hay copia de seguridad automática ni exportación.
-
-### La corona de Adviento
-
-La corona vive en la **esquina superior derecha** del saludo (junto a la fecha
-y al título), en versión compacta, y comparte ilustración con la versión
-grande de la ceremonia. Sus cuatro velas siguen el orden litúrgico:
-
-| Vela | Color | Cuándo se enciende |
-| --- | --- | --- |
-| 1 | Morada | 29 de noviembre (primer domingo) |
-| 2 | Morada | 6 de diciembre (segundo domingo) |
-| 3 | Rosa (Gaudete) | 13 de diciembre (tercer domingo) |
-| 4 | Morada | 20 de diciembre (cuarto domingo) |
-
-El estado de la corona se decide en `modules/advent/adventController.js` a
-partir del **plan del día**:
-
-```js
-const plan = getAdventPlanForDate(dateKey, animationAlreadySeen);
-```
-
-- **Domingo de Adviento y ceremonia no vista** → la corona salta al centro y
-  espera a que el usuario encienda la vela; al terminar, la ceremonia queda
-  registrada en `seenSundayAnimations`.
-- **Domingo de Adviento y ceremonia ya vista** → la corona se queda en su
-  esquina con las velas correctas.
-- **Otro día dentro del Adviento** → se muestran encendidas las velas de los
-  domingos anteriores, **sin** reproducir sus ceremonias.
-- **Antes del Adviento** → todas las velas apagadas.
-
-Así, quien entra por primera vez el 15 de diciembre ve las tres primeras
-velas encendidas de golpe, sin tener que ver las ceremonias perdidas.
-
-### La ceremonia del domingo
-
-La rutina es **la misma para los cuatro domingos**: solo cambia cuál es la
-vela pendiente. Al empezar, las velas de los domingos anteriores ya aparecen
-encendidas.
-
-Se ejecuta en `modules/advent/adventCeremony.js`:
-
-1. Se crea la capa de ceremonia (`components/advent/AdventCeremony.js`) con
-   la corona grande, el fondo oscurecido y el mensaje «✧ Toca para encender la
-   *n* velita».
-2. El puntero del mouse se sustituye por un **fósforo**
-   (`modules/advent/matchCursor.js`), que se enciende al tocar la vela. En
-   pantallas táctiles no hace falta: basta con tocar la vela.
-3. La vela pendiente late (`animations/adventCeremonyAnimations.js`) y tiene un
-   halo dorado detrás.
-4. Al tocarla, la llama crece, saltan chispas, el fósforo se enciende y
-   aparece el mensaje del domingo.
-5. **La ceremonia no se cierra sola**: espera a que el visitante pulse «Leer
-   la reflexión de este domingo» para poder leer el mensaje a su ritmo.
-6. La corona **vuelve a su esquina** (técnica FLIP: se mide el hueco y el
-   centro de pantalla y se anima el desplazamiento y la escala que los unen)
-   y se abre la reflexión del domingo.
-
-La vela también es activable con el teclado (Enter o espacio) y con el botón
-del mensaje, de modo que la ceremonia nunca deja el calendario bloqueado.
-
-### La reflexión de cada domingo
-
-El contenido vive en `src/data/adventReflections.js`. Cada domingo tiene tres
-partes: el **Evangelio** (el texto litúrgico del día, con su referencia), la
-**reflexión** (una lectura breve del pasaje) y la **vela** (qué significa la
-vela que se enciende ese domingo).
-
-| Domingo | Evangelio | Vela |
-| --- | --- | --- |
-| 1.º (29 nov) | Mc 13,33-37 | La vela del arrepentimiento |
-| 2.º (6 dic) | Mc 1,1-8 | La vela de la promesa de Navidad |
-| 3.º (13 dic) | Jn 1,6-8.19-28 | La vela del amor (rosa, Gaudete) |
-| 4.º (20 dic) | Lc 1,26-38 | La vela de la alegría: el gran día se acerca |
-
-### Las animaciones
-
-La ceremonia se apoya en un único sistema reutilizable para los cuatro
-domingos:
-
-```js
-await runLightingCeremony({
-  plan,        // plan de Adviento del día (candlesBefore, newCandle, message)
-  originRect,  // dónde está la corona en la esquina
-});
-```
-
-La escena de Nochebuena (`christmasEveAnimations.js`) sigue el mismo criterio:
-noches que se aclaran, estrellas que brillan, ángeles que despliegan el cartel,
-el pesebre que se ilumina y el texto que llega al final.
-
-**Movimiento reducido.** El proyecto **respeta automáticamente** la preferencia
-de movimiento reducido del sistema operativo (`prefers-reduced-motion`), sin
-necesidad de tocar nada en la aplicación:
-
-- En Windows: **Configuración → Accesibilidad → Efectos visuales → animaciones**.
-- En iOS/macOS: **Ajustes → Accesibilidad → Mostrar → Reducir movimiento**.
-- En Android: **Accesibilidad → Eliminar animaciones**.
-
-Cuando el sistema lo pide, la ceremonia de Adviento **aplica el estado final
-directamente** (sin el viaje al centro ni el regreso) y una regla CSS global
-anula animaciones y transiciones. El resto de la experiencia —incluido el
-fósforo y el mensaje para tocar la vela— se mantiene igual.
-
-## 8. Cómo personalizar el contenido
+## 7. Cómo personalizar el contenido
 
 ### Modificar el contenido de un día
 
@@ -664,7 +461,7 @@ Los domingos de Adviento están en `src/data/adventDates.js` y las posiciones
 de las casillas en `src/data/sceneLayout.js`. Después, `npm run check` y
 `npm run build`.
 
-## 9. Comprobaciones
+## 8. Comprobaciones
 
 ```bash
 npm run check             # Valida que CONFIG y SCENE_COLORS están completos
@@ -684,3 +481,19 @@ En `scripts/` hay además utilidades de revisión visual:
 | `verify-advent.mjs` | Capturas de la ceremonia de Adviento, paso a paso. |
 | `shots.mjs` | Capturas de pantalla para revisión visual. |
 | `shot-shepherds.mjs` | Recortes de los pastores para revisar el dibujo. |
+
+### Cambiar el logo de la comunidad
+
+El archivo `public/assets/images/loguito-magnificat.png` se entrega en un lienzo
+cuadrado con mucho espacio transparente alrededor del dibujo, y pesa casi medio
+megabyte. Antes de subirlo al repositorio hay que recortarlo:
+
+```bash
+python scripts/optimize-logo.py
+```
+
+El script recorta el PNG hasta el dibujo real, lo deja a 760 px de ancho y lo
+reduce a una paleta de 256 colores: **de 458 KB a 45 KB** sin que se note. La
+copia original queda guardada en `scripts/loguito-original.png` (ignorado por
+git). Necesita Python con Pillow instalado.
+
