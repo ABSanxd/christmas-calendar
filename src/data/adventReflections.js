@@ -54,9 +54,9 @@ export const SUNDAY_REFLECTIONS = [
       'en que el mundo sigue a lo suyo y, sin embargo, el Señor ya está a la puerta. Estar ' +
       'despiertos no es estar inquietos: es tener el corazón preparado para que la luz no ' +
       'nos encuentre a oscuras.',
-    candleName: 'La vela del arrepentimiento',
+    candleName: 'La vela de la esperanza',
     candle:
-      'Se enciende la primera vela, que es la vela del arrepentimiento. El color de la vela ' +
+      'Se enciende la primera vela, que es la vela de la esperanza. El color de la vela ' +
       'nos recuerda que es un tiempo de penitencia, de conversión.',
   },
   {
@@ -86,7 +86,7 @@ export const SUNDAY_REFLECTIONS = [
       'que se apartó de la comodidad para señalar a alguien mejor que él. También nosotros ' +
       'somos eso: gente que abre caminos, que prepara el corazón de otros para que puedan ' +
       'encontrarse con el Salvador.',
-    candleName: 'La vela de la promesa',
+    candleName: 'La vela de la promesa - La paz',
     candle:
       'Se enciende la segunda vela, que es la vela de la promesa de Navidad, de la promesa de ' +
       'la venida del Salvador.',
@@ -120,9 +120,9 @@ export const SUNDAY_REFLECTIONS = [
       'quien lo hizo todo bien: es el anuncio de que el Señor viene y nos ama antes de que ' +
       'nosotros sepamos amarlo. La vela rosa recuerda que el Adviento ya no es solo espera: ' +
       'es esperanza cumpliéndose.',
-    candleName: 'La vela del amor',
+    candleName: 'La vela de la alegría',
     candle:
-      'Se enciende la tercera vela, que es la vela del amor: representa el amor de Jesús por ' +
+      'Se enciende la tercera vela, que es la vela de la alegría: representa el amor de Jesús por ' +
       'los hombres. Por eso este domingo la vela es rosa: el Adviento ya se inclina hacia la ' +
       'alegría, porque Navidad se acerca.',
   },
@@ -155,7 +155,7 @@ export const SUNDAY_REFLECTIONS = [
       'Biblia: "Hágase en mí según tu palabra". El gran día se acerca porque Dios se ha hecho ' +
       'pequeño, hasta caber en un vientre. La cuarta vela, la última, completa la corona: ya ' +
       'no queda luz por encender, solo queda acrecentar la luz que ya brilla.',
-    candleName: 'La vela de la alegría',
+    candleName: 'La vela del amor',
     candle:
       'Se enciende la cuarta vela, la última, con la que se completa la corona. Con ella ' +
       'llega el gran día: el Adviento toca a su fin y la luz ya está completa. Esta vela ' +
