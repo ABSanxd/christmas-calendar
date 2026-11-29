@@ -185,6 +185,40 @@
   line-height: var(--leading-relaxed);
 }
 
+/* --- El Adviento todavía no ha comenzado ---
+   Antes del 1 de diciembre no hay ninguna puerta que abrir, así que el
+   saludo se pone dorado y se enciende una luz suave detrás: la luz de
+   Adviento que aún no ha llegado a Belén. */
+.hero.is-waiting .hero__head {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero.is-waiting .hero__head::before {
+  content: '';
+  position: absolute;
+  inset: -38% -16%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 46%,
+    rgba(240, 220, 166, 0.24) 0%,
+    rgba(255, 246, 221, 0.11) 46%,
+    rgba(255, 246, 221, 0) 76%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.hero.is-waiting .hero__title {
+  color: var(--color-gold-light);
+  text-shadow: 0 0 26px rgba(240, 220, 166, 0.38);
+}
+
+.hero.is-waiting .hero__text {
+  color: var(--color-text);
+}
+
 /* --- Franja de progreso, justo debajo de la cabecera --- */
 .progress-strip-wrap {
   border-bottom: 1px solid rgba(217, 199, 157, 0.12);

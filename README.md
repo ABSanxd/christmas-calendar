@@ -90,6 +90,8 @@ una luz suave detrás y un enlace a su **página de Facebook**.
   Un día ya completado se puede volver a abrir y **actualizar**.
 - Las casillas se abren **una por día**, según la fecha real (zona
   `America/Lima`): el 1 de diciembre se abre la primera y el 24 la última.
+- Antes del 1 de diciembre el saludo se pone dorado y avisa de que falta: cuenta
+  los días que quedan para la primera puerta.
 - Una franja fina bajo la cabecera muestra el progreso: casillas descubiertas,
   actividades realizadas y porcentaje.
 - El progreso se guarda en el navegador (`localStorage`): no hay cuentas ni

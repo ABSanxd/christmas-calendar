@@ -10,6 +10,7 @@ import { createIcon } from '../../components/common/Icon.js';
 import { createCalendar } from '../../components/calendar/Calendar.js';
 import { createCalendarProgress } from '../../components/calendar/CalendarProgress.js';
 import { createAdventWreath } from '../../components/advent/AdventWreath.js';
+import { DEFAULT_GREETING } from '../advent/adventGreeting.js';
 import { CONFIG } from '../../data/configuration.js';
 import { formatShortDate } from '../../services/dateService.js';
 
@@ -133,12 +134,8 @@ export function renderApplication(options) {
   hero.innerHTML = `
     <div class="hero__head">
       <p class="hero__date" data-current-date></p>
-      <h2 class="hero__title">Camina con nosotros hacia Belén</h2>
-      <p class="hero__text">
-        Cada día, este calendario te acompaña con una reflexión, una oración, un
-        reto y pequeños juegos para preparar el corazón. Ábrelas a medida que
-        llega su fecha y deja que la luz de Adviento entre en tu casa.
-      </p>
+      <h2 class="hero__title" data-hero-title>${DEFAULT_GREETING.title}</h2>
+      <p class="hero__text" data-hero-text>${DEFAULT_GREETING.text}</p>
     </div>`;
 
   const wreath = createAdventWreath({ litCount: 0, variant: 'corner' });
@@ -200,6 +197,8 @@ export function renderApplication(options) {
     actions,
     reflectionsButton: actionElements.reflections,
     currentDate: hero.querySelector('[data-current-date]'),
+    heroTitle: hero.querySelector('[data-hero-title]'),
+    heroText: hero.querySelector('[data-hero-text]'),
   };
 }
 

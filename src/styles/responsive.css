@@ -66,6 +66,12 @@
     font-size: var(--text-sm);
   }
 
+  /* En el celular no cabe la luz detrás del saludo: se saldría de la
+     pantalla. El título dorado avisa por sí solo. */
+  .hero.is-waiting .hero__head::before {
+    display: none;
+  }
+
   /* La corona se mantiene en la esquina superior derecha, junto a la fecha. */
   /* En el celular la corona baja debajo del texto y se agranda: al lado del
      texto quedaba demasiado pequeña para verse. */

@@ -20,6 +20,7 @@ import {
   registerAdventElements,
   applyAdventForDate,
 } from '../advent/adventController.js';
+import { updateGreeting } from '../advent/adventGreeting.js';
 import {
   registerReflectionsButton,
   refreshReflectionsButton,
@@ -98,6 +99,10 @@ export function initCalendarController() {
 
   const { dateKey } = getToday();
   updateCurrentDate(ui.currentDate, dateKey);
+  updateGreeting(
+    { hero: ui.hero, title: ui.heroTitle, text: ui.heroText },
+    dateKey,
+  );
 
   registerAdventElements({ wreath: ui.wreath });
   registerReflectionsButton(ui.reflectionsButton);
@@ -126,7 +131,14 @@ export function initCalendarController() {
   applyAdventForDate(dateKey);
 
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) refreshCalendar();
+    if (document.hidden) return;
+    refreshCalendar();
+
+    // Si la página quedó abierta cruzando la medianoche, el saludo también
+    // tiene que cambiar.
+    const hoy = getToday().dateKey;
+    updateCurrentDate(ui.currentDate, hoy);
+    updateGreeting({ hero: ui.hero, title: ui.heroTitle, text: ui.heroText }, hoy);
   });
 
   if (isDateSimulationActive()) {
