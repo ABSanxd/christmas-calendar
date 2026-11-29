@@ -131,6 +131,14 @@ export function renderApplication(options) {
   // derecha, al lado de la fecha, el título y la presentación.
   const hero = createElement('section', { class: 'hero' });
   hero.innerHTML = `
+    <div class="hero__logo">
+      <img
+        src="assets/images/loguito-magnificat.png"
+        alt="Comunidad de Alianza Magnificat"
+        width="760"
+        height="447"
+        decoding="async">
+    </div>
     <div class="hero__head">
       <p class="hero__date" data-current-date></p>
       <h2 class="hero__title">Camina con nosotros hacia Belén</h2>

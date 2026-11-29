@@ -146,13 +146,13 @@
 }
 
 /* --- Saludo ---
-   La corona de Adviento ocupa la esquina superior derecha, junto a la fecha,
-   el título y la presentación, que quedan agrupados en la columna izquierda. */
+   El logo de la comunidad va a la izquierda del saludo y la corona de Adviento
+   ocupa la esquina superior derecha, junto a la fecha, el título y la
+   presentación, que quedan agrupados en la columna central. */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: 'head wreath';
-  /* La corona queda centrada con respecto al bloque de texto. */
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'logo head wreath';
   align-items: center;
   gap: var(--space-5);
   padding-block: var(--space-6) var(--space-4);
@@ -161,6 +161,42 @@
 
 .hero__head {
   grid-area: head;
+}
+
+/* --- El logo de la comunidad ---
+   El dibujo no tiene fondo, así que se le pone una luz suave detrás: una
+   neblina blanca que lo separa del cielo de la noche. */
+.hero__logo {
+  position: relative;
+  grid-area: logo;
+  display: grid;
+  place-items: center;
+  width: clamp(10rem, 16vw, 16rem);
+}
+
+.hero__logo::before {
+  content: '';
+  position: absolute;
+  inset: -16% -6%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 246, 221, 0.15) 45%,
+    rgba(255, 246, 221, 0) 78%
+  );
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+.hero__logo img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  filter:
+    drop-shadow(0 4px 14px rgba(4, 8, 20, 0.6))
+    drop-shadow(0 0 16px rgba(255, 246, 221, 0.3));
 }
 
 .hero__date {

@@ -136,6 +136,8 @@ estrella, arena y marfil, con morados y el rosa de Gaudete como acentos.
 
 ### Comodidades
 
+- El **logo de la comunidad** a la izquierda del saludo, con una luz suave
+  detrás para que el dibujo respire sobre el cielo de la noche.
 - Indicador de progreso: una franja fina justo debajo de la cabecera con la
   barrita, el recuento de casillas descubiertas y actividades realizadas, y el
   porcentaje.
@@ -253,7 +255,8 @@ calendario-navideño/
 ├── public/
 │   ├── assets/
 │   │   └── images/
-│   │       └── nacimiento.jpg     Foto opcional del día 24
+│   │       ├── loguito-magnificat.png  Logo de la comunidad (a la izquierda del saludo)
+│   │       └── nacimiento.jpg         Foto opcional del día 24
 │   ├── favicon.svg
 │   ├── manifest.webmanifest      Datos de la PWA
 │   └── sw.js                     Service worker (caché sin conexión)

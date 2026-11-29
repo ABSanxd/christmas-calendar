@@ -14,6 +14,10 @@
   .hero__wreath {
     width: clamp(6.5rem, 15vw, 10rem);
   }
+
+  .hero__logo {
+    width: clamp(8.5rem, 15vw, 12rem);
+  }
 }
 
 /* --- Móvil y pequeñas tablets --- */
@@ -69,12 +73,20 @@
   /* La corona se mantiene en la esquina superior derecha, junto a la fecha. */
   /* En el celular la corona baja debajo del texto y se agranda: al lado del
      texto quedaba demasiado pequeña para verse. */
+  /* El logo de la comunidad baja también arriba del todo, centrado: a la
+     izquierda del texto no cabía y empujaba todo hacia abajo. */
   .hero {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
+      'logo'
       'head'
       'wreath';
     gap: var(--space-3);
+  }
+
+  .hero__logo {
+    width: min(11rem, 52vw);
+    justify-self: center;
   }
 
   .hero__wreath {
